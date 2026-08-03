@@ -19,4 +19,5 @@ public interface DishService {
 
     void updateWIthFlavor(DishDTO dishDTO);
 
+    void startOrStop(Integer status, Long id);
 }

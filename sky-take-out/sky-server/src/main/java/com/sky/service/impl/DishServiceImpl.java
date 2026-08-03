@@ -121,5 +121,24 @@ public class DishServiceImpl implements DishService {
         }
     }
 
+    @Override
+    public void startOrStop(Integer status, Long id) {
+        Dish dish = dishMapper.getById(id);
+        if (dish ==null){
+            throw new RuntimeException("菜品不存在");
+
+        }
+        if (status == StatusConstant.DISABLE){
+            Integer count = setmealDishMapper.countSetmealByDishIdAndStatus(id,StatusConstant.ENABLE);
+            if (count > 0){
+                throw new RuntimeException("当前菜品正被套餐使用，不能禁用");
+            }
+        }
+        Dish updateDish = new Dish();
+        updateDish.setId(id);
+        updateDish.setStatus(status);
+        dishMapper.update(updateDish);
+    }
+
 
 }
