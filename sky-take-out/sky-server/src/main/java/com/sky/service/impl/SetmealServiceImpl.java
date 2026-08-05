@@ -14,6 +14,7 @@ import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
+import com.sky.result.Result;
 import com.sky.service.SetmealService;
 import com.sky.vo.SetmealVO;
 import lombok.extern.slf4j.Slf4j;
@@ -63,11 +64,15 @@ public class SetmealServiceImpl implements SetmealService {
     }
 
     @Override
-    public SetmealVO setById(Long id) {
+    public SetmealDTO setById(Long id) {
         Setmeal setmeal = setmealMapper.getById(id);
-        SetmealVO setmealVO = new SetmealVO();
-        BeanUtils.copyProperties(setmeal,setmealVO);
-        return setmealVO;
+        if (setmeal == null) {
+            throw new  RuntimeException("套餐不存在");
+        }
+
+        SetmealDTO setmealDTO = new SetmealDTO();
+        BeanUtils.copyProperties(setmeal,setmealDTO);
+        return Result.success(setmealDTO).getData();
     }
 
     @Override
@@ -90,4 +95,37 @@ public class SetmealServiceImpl implements SetmealService {
         setmealMapper.deleteBatch(ids);
 
     }
+
+    @Override
+    public void startOrStop(Integer status, Long id) {
+
+        Setmeal setmeal = setmealMapper.getById(id);
+        if (setmeal == null){
+            throw new RuntimeException("套餐不存在");
+        }
+        Setmeal updateSetmeal = new Setmeal();
+        updateSetmeal.setId(id);
+        updateSetmeal.setStatus(status);
+        setmealMapper.update(updateSetmeal);
+
+
     }
+
+    @Override
+    public void update(SetmealDTO setmealDTO) {
+        Setmeal setmeal = new Setmeal();
+        BeanUtils.copyProperties(setmealDTO,setmeal);
+        setmeal.setUpdateTime(LocalDateTime.now());
+        setmeal.setUpdateUser(BaseContext.getCurrentId());
+
+        setmealMapper.update(setmeal);
+        setmealDishMapper.deleteBySetmealId(setmealDTO.getId());
+        List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
+        if (setmealDishes != null && !setmealDishes.isEmpty()) {
+            for (SetmealDish setmealDish : setmealDishes) {
+                setmealDish.setSetmealId(setmealDTO.getId());
+            }
+            setmealDishMapper.insertBatch(setmealDishes);
+        }
+    }
+}

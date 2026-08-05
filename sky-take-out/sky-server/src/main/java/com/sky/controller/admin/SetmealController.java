@@ -30,13 +30,13 @@ public class SetmealController {
         SetmealService.add(setmealDTO);
         return Result.success();
     }
-    @GetMapping("{/id}")
+    @GetMapping("/{id}")
     @ApiOperation("根据id查询套餐")
-    public Result<SetmealVO>  getById(@PathVariable Long id){
+    public Result<SetmealDTO>  getById(@PathVariable Long id){
         log.info("根据id查询套餐:{}",id);
-         SetmealVO setmealVO = SetmealService.setById(id);
+         SetmealDTO setmealDTO = SetmealService.setById(id);
 
-        return Result.success(setmealVO);
+        return Result.success(setmealDTO);
     }
 
     @GetMapping("/page")
@@ -53,5 +53,20 @@ public class SetmealController {
         log.info("批量删除套餐：{}", ids);
         SetmealService.deleteBatch(ids);
         return Result.success();
+    }
+    @PostMapping("/status/{status}")
+    @ApiOperation("套餐起售、停售")
+    public Result startOrStop(@PathVariable Integer status, Long id){
+
+        log.info("套餐起售、停售：{}", id);
+        SetmealService.startOrStop(status, id);
+        return Result.success();
+    }
+    @PutMapping
+    @ApiOperation("修改套餐")
+    public Result update(@RequestBody SetmealDTO setmealDTO){
+        log.info("修改套餐：{}", setmealDTO);
+        SetmealService.update(setmealDTO);
+        return Result.success(setmealDTO);
     }
 }

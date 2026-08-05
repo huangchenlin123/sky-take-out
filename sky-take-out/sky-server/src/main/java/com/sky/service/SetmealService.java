@@ -11,9 +11,13 @@ public interface SetmealService {
 
     void add(SetmealDTO setmealDTO) ;
 
-    SetmealVO setById(Long id);
+    SetmealDTO setById(Long id);
 
     PageResult page(SetmealPageQueryDTO setmealPageQueryDTO);
 
     void deleteBatch(List<Long> ids);
+
+    void startOrStop(Integer status, Long id);
+
+    void update(SetmealDTO setmealDTO);
 }
