@@ -42,10 +42,17 @@ sky:
     admin-ttl: 2592000000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
+    user-secret-key: huang
+    user-ttl: 7200000
+    user-token-name: authentication
+
   alioss:
     endpoint: oss-cn-beijing.aliyuncs.com
     access-key-id: ${ALIYUN_ACCESS_KEY_ID}
     access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET}
     bucket-name: ${ALIYUN_BUCKET_NAME}
+  wechat:
+    appid: ${WECHAT_APPID}
+    secret: ${WECHAT_SECRET}
 
 
