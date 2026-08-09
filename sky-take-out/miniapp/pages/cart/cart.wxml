@@ -1,0 +1,29 @@
+<view class="page">
+  <block wx:if="{{cartList.length > 0}}">
+    <view wx:for="{{cartList}}" wx:key="index" class="cart-item">
+      <image class="item-img" src="{{item.image}}" mode="aspectFill" />
+      <view class="item-info">
+        <view class="item-name">{{item.name}}</view>
+        <view class="item-flavor" wx:if="{{item.dishFlavor}}">{{item.dishFlavor}}</view>
+        <view class="item-bottom">
+          <view class="item-price"><text class="rmb">￥</text>{{item.amount}}</view>
+          <view class="item-action">
+            <text class="action-num">{{item.number}}</text>
+            <view class="action-btn plus" data-item="{{item}}" bindtap="addOne">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view class="empty-icon">🛒</view>
+    <view class="empty-text">购物车还是空的</view>
+    <view class="empty-btn" bindtap="goBack">去点餐</view>
+  </view>
+
+  <view class="bottom-bar safe-bottom">
+    <view class="total"><text class="rmb">￥</text>{{total}}</view>
+    <view class="submit-btn {{cartList.length > 0 ? '' : 'disabled'}}" bindtap="goOrder">去结算</view>
+  </view>
+</view>
