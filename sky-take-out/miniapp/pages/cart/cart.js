@@ -33,6 +33,21 @@ Page({
     api.addShoppingCart(data).then(() => this.loadCart()).catch(() => {});
   },
 
+  // 清空
+  clearCart() {
+    wx.showModal({
+      title: '提示',
+      content: '确定清空购物车吗？',
+      success: (res) => {
+        if (res.confirm) {
+          api.clearShoppingCart()
+            .then(() => this.loadCart())
+            .catch(() => {});
+        }
+      }
+    });
+  },
+
   // 去下单
   goOrder() {
     if (this.data.cartList.length === 0) {
