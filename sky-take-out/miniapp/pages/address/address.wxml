@@ -1,0 +1,27 @@
+<view class="page">
+  <block wx:if="{{list.length > 0}}">
+    <view wx:for="{{list}}" wx:key="id" class="addr-item">
+      <view class="addr-info" data-id="{{item.id}}" bindtap="editAddress">
+        <view class="addr-name">
+          {{item.consignee}}
+          <text class="addr-tel">{{item.phone}}</text>
+          <text wx:if="{{item.isDefault === 1}}" class="addr-default">默认</text>
+        </view>
+        <view class="addr-detail">{{item.provinceName}}{{item.cityName}}{{item.districtName}}{{item.detail}}</view>
+      </view>
+      <view class="addr-ops">
+        <view class="op" data-item="{{item}}" bindtap="setDefault">设为默认</view>
+        <view class="op op-del" data-id="{{item.id}}" bindtap="deleteAddress">删除</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view class="empty-icon">📍</view>
+    <view class="empty-text">还没有收货地址</view>
+  </view>
+
+  <view class="bottom-bar safe-bottom">
+    <view class="add-btn" bindtap="addAddress">+ 新增收货地址</view>
+  </view>
+</view>

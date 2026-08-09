@@ -1,0 +1,6 @@
+<view class="page">
+  <view class="wifi-icon">📶</view>
+  <view class="title">网络连接失败</view>
+  <view class="sub">请检查网络后重试</view>
+  <view class="retry-btn" bindtap="retry">重新加载</view>
+</view>

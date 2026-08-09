@@ -1,0 +1,50 @@
+<view class="page">
+  <!-- 收货地址 -->
+  <view class="addr-card" bindtap="chooseAddress">
+    <block wx:if="{{address}}">
+      <view class="addr-name">
+        {{address.consignee}}
+        <text class="addr-tel">{{address.phone}}</text>
+      </view>
+      <view class="addr-detail">{{address.provinceName}}{{address.cityName}}{{address.districtName}}{{address.detail}}</view>
+    </block>
+    <view wx:else class="addr-empty">
+      请选择收货地址 <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 菜品清单 -->
+  <view class="order-list">
+    <view wx:for="{{cartList}}" wx:key="index" class="order-item">
+      <image class="item-img" src="{{item.image}}" mode="aspectFill" />
+      <view class="item-info">
+        <view class="item-name">{{item.name}}</view>
+        <view class="item-flavor" wx:if="{{item.dishFlavor}}">{{item.dishFlavor}}</view>
+      </view>
+      <view class="item-right">
+        <view class="item-price">￥{{item.amount}}</view>
+        <view class="item-num">x{{item.number}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="remark-card">
+    <view class="remark-row">
+      <text class="label">配送费</text>
+      <text class="value">￥{{deliveryFee}}</text>
+    </view>
+    <view class="remark-row">
+      <text class="label">餐具份数</text>
+      <text class="value">1份</text>
+    </view>
+  </view>
+
+  <!-- 提交栏 -->
+  <view class="submit-bar safe-bottom">
+    <view class="total">
+      合计 <text class="rmb">￥</text><text class="total-num">{{total}}</text>
+    </view>
+    <view class="submit-btn {{cartList.length > 0 && address ? '' : 'disabled'}}" bindtap="submit">提交订单</view>
+  </view>
+</view>

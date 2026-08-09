@@ -1,0 +1,96 @@
+<view class="page">
+  <!-- 顶部店铺信息 -->
+  <view class="shop-header">
+    <view class="shop-top">
+      <image class="shop-logo" src="/images/logo.png" mode="aspectFill" />
+      <view class="shop-title">
+        <view class="shop-name">苍穹外卖</view>
+        <view class="shop-status {{shopStatus === 1 ? 'open' : 'closed'}}">
+          {{shopStatus === 1 ? '营业中' : '休息中'}}
+        </view>
+      </view>
+    </view>
+    <view class="shop-meta">
+      <text>配送费 6元</text>
+      <text class="meta-divider">|</text>
+      <text>预计 30 分钟送达</text>
+    </view>
+  </view>
+
+  <!-- 主区域：左分类 + 右菜品 -->
+  <view class="main">
+    <!-- 左侧分类菜单 -->
+    <scroll-view class="category-menu" scroll-y>
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="category-item {{index === activeIndex ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onCategoryTap"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <!-- 右侧菜品列表 -->
+    <scroll-view class="dish-list" scroll-y>
+      <view wx:if="{{loading}}" class="state-text">加载中...</view>
+      <block wx:elif="{{dishList.length > 0}}">
+        <view wx:for="{{dishList}}" wx:key="id" class="dish-card">
+          <image class="dish-img" src="{{item.image}}" mode="aspectFill" />
+          <view class="dish-info">
+            <view class="dish-name" data-index="{{index}}" bindtap="onDishTap">{{item.name}}</view>
+            <view class="dish-desc" data-index="{{index}}" bindtap="onDishTap">{{item.description || item.name}}</view>
+            <view class="dish-bottom">
+              <view class="dish-price">
+                <text class="rmb">￥</text>
+                <text class="price-num">{{item.price}}</text>
+              </view>
+              <view class="dish-action">
+                <view class="action-btn plus" data-dish="{{item}}" catchtap="addToCart">+</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="state-text">该分类下暂无菜品</view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar safe-bottom">
+    <view class="cart-left" bindtap="goCart">
+      <view class="cart-icon-wrap">
+        <view class="cart-icon">🛒</view>
+        <view wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</view>
+      </view>
+      <view class="cart-total">
+        <text class="rmb">￥</text>{{cartTotal}}
+      </view>
+    </view>
+    <view class="checkout-btn {{cartCount > 0 ? '' : 'disabled'}}" bindtap="goCart">去结算</view>
+  </view>
+
+  <!-- 打烊遮罩 -->
+  <view wx:if="{{shopStatus === 0}}" class="closed-mask">
+    <view class="closed-text">本店已打烊，休息中~</view>
+  </view>
+
+  <!-- 菜品详情弹层 -->
+  <view wx:if="{{showDetail}}" class="mask" bindtap="onCloseDetail">
+    <view class="detail-pop" catchtap="noop">
+      <image class="detail-img" src="{{detailDish.image}}" mode="aspectFill" />
+      <view class="detail-name">{{detailDish.name}}</view>
+      <view class="detail-desc">{{detailDish.description}}</view>
+      <view wx:if="{{detailDish.type === 2 && detailDish.setmealDishes.length > 0}}" class="detail-meal">
+        <view class="detail-meal-title">包含菜品：</view>
+        <view wx:for="{{detailDish.setmealDishes}}" wx:key="index" class="meal-item">
+          <text>{{item.name}}</text>
+          <text class="meal-copies">x{{item.copies}}</text>
+        </view>
+      </view>
+      <view class="detail-bottom">
+        <view class="detail-price"><text class="rmb">￥</text>{{detailDish.price}}</view>
+        <view class="detail-add" data-dish="{{detailDish}}" catchtap="addToCart">加入购物车</view>
+      </view>
+    </view>
+  </view>
+</view>

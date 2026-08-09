@@ -1,0 +1,26 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state-text">加载中...</view>
+
+  <block wx:elif="{{list.length > 0}}">
+    <view wx:for="{{list}}" wx:key="id" class="order-card">
+      <view class="order-head" data-id="{{item.id}}" bindtap="goDetail">
+        <text class="order-time">{{item.orderTime || item.createTime || ''}}</text>
+        <text class="order-status">{{item.statusText || item.statusName || ''}}</text>
+      </view>
+      <view wx:for="{{item.orderDetailList}}" wx:for-item="d" wx:key="index" class="order-dish">
+        <text class="dish-name">{{d.name}}</text>
+        <text class="dish-num">x{{d.number}}</text>
+      </view>
+      <view class="order-foot">
+        <text class="order-amount">共{{item.number || item.dishCount || 0}}件 合计￥{{item.amount}}</text>
+      </view>
+      <view class="order-ops">
+        <view class="op-btn" data-id="{{item.id}}" bindtap="again">再来一单</view>
+        <view class="op-btn" data-id="{{item.id}}" bindtap="goDetail">查看详情</view>
+        <view wx:if="{{item.status === 1}}" class="op-btn op-cancel" data-id="{{item.id}}" bindtap="cancel">取消订单</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="state-text">暂无订单</view>
+</view>

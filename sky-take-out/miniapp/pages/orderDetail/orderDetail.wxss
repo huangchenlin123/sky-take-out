@@ -1,0 +1,115 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+}
+
+.status-card {
+  background: linear-gradient(135deg, #ffd04b, #ffb800);
+  padding: 60rpx 40rpx;
+  text-align: center;
+}
+
+.status-text {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.status-sub {
+  font-size: 24rpx;
+  color: #8a6d00;
+  margin-top: 12rpx;
+}
+
+.info-card,
+.dish-card {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.info-row {
+  display: flex;
+  padding: 10rpx 0;
+  font-size: 26rpx;
+}
+
+.info-label {
+  width: 160rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.info-value {
+  flex: 1;
+  color: #333;
+}
+
+.dish-row {
+  display: flex;
+  padding: 12rpx 0;
+  font-size: 28rpx;
+}
+
+.dish-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-num {
+  color: #999;
+  margin: 0 20rpx;
+}
+
+.dish-amount {
+  width: 120rpx;
+  text-align: right;
+}
+
+.total-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f5f5f5;
+  font-size: 28rpx;
+}
+
+.total-num {
+  color: #ff6a00;
+  font-weight: 600;
+  margin-left: 16rpx;
+}
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  display: flex;
+  justify-content: flex-end;
+  padding: 16rpx 30rpx;
+}
+
+.action-btn {
+  border: 1rpx solid #ddd;
+  border-radius: 30rpx;
+  padding: 12rpx 30rpx;
+  font-size: 26rpx;
+  margin-left: 20rpx;
+}
+
+.action-primary {
+  background: #ffd04b;
+  border-color: #ffd04b;
+  color: #333;
+  font-weight: 500;
+}
+
+.action-danger {
+  color: #ff0000;
+  border-color: #ff0000;
+}

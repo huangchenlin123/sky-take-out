@@ -1,0 +1,165 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+}
+
+.addr-card {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.addr-name {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.addr-tel {
+  margin-left: 20rpx;
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 400;
+}
+
+.addr-detail {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 12rpx;
+}
+
+.addr-empty {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.arrow {
+  float: right;
+  color: #ccc;
+  font-size: 36rpx;
+}
+
+.order-list {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.item-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 10rpx;
+  background: #f0f0f0;
+}
+
+.item-info {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+
+.item-name {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.item-flavor {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.item-right {
+  text-align: right;
+}
+
+.item-price {
+  font-size: 28rpx;
+}
+
+.item-num {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.remark-card {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+}
+
+.remark-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.remark-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #666;
+  font-size: 28rpx;
+}
+
+.value {
+  font-size: 28rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 30rpx;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.total {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.rmb {
+  color: #ff6a00;
+  font-size: 24rpx;
+}
+
+.total-num {
+  color: #ff6a00;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.submit-btn {
+  background: #ffd04b;
+  color: #333;
+  padding: 20rpx 60rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.submit-btn.disabled {
+  background: #ccc;
+  color: #fff;
+}

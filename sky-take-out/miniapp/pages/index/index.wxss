@@ -1,0 +1,382 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+/* ---------- 顶部店铺信息 ---------- */
+.shop-header {
+  background: #fff;
+  padding: 24rpx 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  z-index: 10;
+}
+
+.shop-top {
+  display: flex;
+  align-items: center;
+}
+
+.shop-logo {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 16rpx;
+  background: #eee;
+  margin-right: 20rpx;
+}
+
+.shop-title {
+  display: flex;
+  align-items: center;
+}
+
+.shop-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-right: 16rpx;
+}
+
+.shop-status {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.shop-status.open {
+  color: #fff;
+  background: #28c445;
+}
+
+.shop-status.closed {
+  color: #999;
+  background: #eee;
+}
+
+.shop-meta {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.meta-divider {
+  margin: 0 12rpx;
+}
+
+/* ---------- 主区域 ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 左侧分类 */
+.category-menu {
+  width: 180rpx;
+  height: 100%;
+  background: #f3f4f7;
+}
+
+.category-item {
+  padding: 28rpx 16rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 40rpx;
+  position: relative;
+}
+
+.category-item.active {
+  background: #fff;
+  color: #333;
+  font-weight: 500;
+}
+
+.category-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20rpx;
+  bottom: 20rpx;
+  width: 6rpx;
+  border-radius: 0 6rpx 6rpx 0;
+  background: #ffd04b;
+}
+
+/* 右侧菜品 */
+.dish-list {
+  flex: 1;
+  height: 100%;
+  background: #fff;
+  padding: 20rpx;
+}
+
+.state-text {
+  text-align: center;
+  color: #999;
+  padding: 80rpx 0;
+  font-size: 26rpx;
+}
+
+.dish-card {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.dish-img {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 12rpx;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.dish-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.dish-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-desc {
+  font-size: 24rpx;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dish-price {
+  color: #ff6a00;
+  display: flex;
+  align-items: baseline;
+}
+
+.rmb {
+  font-size: 24rpx;
+}
+
+.price-num {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.dish-action {
+  display: flex;
+  align-items: center;
+}
+
+.action-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 52rpx;
+  font-size: 36rpx;
+}
+
+.action-btn.plus {
+  background: #ffd04b;
+  color: #333;
+}
+
+.action-btn.minus {
+  background: #fff;
+  color: #666;
+  border: 1rpx solid #ddd;
+  margin-right: 16rpx;
+}
+
+/* ---------- 底部购物车栏 ---------- */
+.cart-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 16rpx 30rpx;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.05);
+  z-index: 10;
+}
+
+.cart-left {
+  display: flex;
+  align-items: center;
+}
+
+.cart-icon-wrap {
+  position: relative;
+  width: 80rpx;
+  height: 80rpx;
+  background: #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.cart-icon {
+  font-size: 40rpx;
+  color: #fff;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  background: #ff0000;
+  color: #fff;
+  font-size: 22rpx;
+  border-radius: 16rpx;
+  padding: 0 6rpx;
+}
+
+.cart-total {
+  font-size: 34rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+}
+
+.checkout-btn {
+  background: #ffd04b;
+  color: #333;
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 18rpx 56rpx;
+  border-radius: 40rpx;
+}
+
+.checkout-btn.disabled {
+  background: #ccc;
+  color: #fff;
+}
+
+/* ---------- 打烊遮罩 ---------- */
+.closed-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.closed-text {
+  font-size: 34rpx;
+  color: #999;
+}
+
+/* ---------- 菜品详情弹层 ---------- */
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+}
+
+.detail-pop {
+  width: 100%;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 30rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.detail-img {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 16rpx;
+  background: #f0f0f0;
+}
+
+.detail-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-top: 24rpx;
+}
+
+.detail-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 12rpx;
+  line-height: 40rpx;
+}
+
+.detail-meal {
+  margin-top: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.detail-meal-title {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.meal-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  padding: 8rpx 0;
+}
+
+.meal-copies {
+  color: #999;
+}
+
+.detail-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30rpx;
+}
+
+.detail-price {
+  color: #ff6a00;
+  font-size: 40rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+}
+
+.detail-add {
+  background: #ffd04b;
+  color: #333;
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 18rpx 50rpx;
+  border-radius: 40rpx;
+}

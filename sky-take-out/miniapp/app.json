@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/dishDetail/dishDetail",
+    "pages/cart/cart",
+    "pages/order/order",
+    "pages/my/my",
+    "pages/address/address",
+    "pages/addressEdit/addressEdit",
+    "pages/orderList/orderList",
+    "pages/orderDetail/orderDetail",
+    "pages/pay/pay",
+    "pages/paySuccess/paySuccess",
+    "pages/noNet/noNet"
+  ],
+  "window": {
+    "navigationBarTitleText": "苍穹外卖",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

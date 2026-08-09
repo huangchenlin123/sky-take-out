@@ -1,0 +1,31 @@
+.page {
+  min-height: 100vh;
+  text-align: center;
+  padding-top: 200rpx;
+}
+
+.wifi-icon {
+  font-size: 120rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-top: 30rpx;
+}
+
+.sub {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+
+.retry-btn {
+  display: inline-block;
+  margin-top: 60rpx;
+  background: #ffd04b;
+  color: #333;
+  padding: 18rpx 60rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}

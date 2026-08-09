@@ -1,0 +1,18 @@
+<view class="page" wx:if="{{dish}}">
+  <image class="dish-img" src="{{dish.image}}" mode="aspectFill" />
+  <view class="dish-body">
+    <view class="dish-name">{{dish.name}}</view>
+    <view class="dish-price"><text class="rmb">￥</text>{{dish.price}}</view>
+    <view class="dish-desc">{{dish.description}}</view>
+    <view wx:if="{{dish.type === 2}}" class="meal-box">
+      <view class="meal-title">套餐内容</view>
+      <view wx:for="{{dish.setmealDishes}}" wx:key="index" class="meal-item">
+        <text>{{item.name}}</text>
+        <text class="meal-copies">x{{item.copies}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="bottom-bar safe-bottom">
+    <view class="add-btn" bindtap="addToCart">加入购物车</view>
+  </view>
+</view>

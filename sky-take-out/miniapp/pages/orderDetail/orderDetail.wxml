@@ -1,0 +1,44 @@
+<view class="page" wx:if="{{order}}">
+  <view class="status-card">
+    <view class="status-text">{{statusText}}</view>
+    <view class="status-sub">感谢您的信任，我们会尽快为您送达</view>
+  </view>
+
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">订单号</text>
+      <text class="info-value">{{order.id}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">下单时间</text>
+      <text class="info-value">{{order.orderTime || ''}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">收货人</text>
+      <text class="info-value">{{order.consignee}} {{order.phone}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">收货地址</text>
+      <text class="info-value">{{order.address}}</text>
+    </view>
+  </view>
+
+  <view class="dish-card">
+    <view wx:for="{{order.orderDetailList}}" wx:key="index" class="dish-row">
+      <text class="dish-name">{{item.name}}</text>
+      <text class="dish-num">x{{item.number}}</text>
+      <text class="dish-amount">￥{{item.amount}}</text>
+    </view>
+    <view class="total-row">
+      <text>合计</text>
+      <text class="total-num">￥{{order.amount}}</text>
+    </view>
+  </view>
+
+  <view class="action-bar safe-bottom">
+    <view wx:if="{{order.status === 2}}" class="action-btn" bindtap="reminder">催单</view>
+    <view wx:if="{{order.status === 1}}" class="action-btn action-primary" bindtap="pay">去支付</view>
+    <view wx:if="{{order.status === 1}}" class="action-btn action-danger" bindtap="cancel">取消订单</view>
+    <view wx:if="{{order.status === 4}}" class="action-btn" bindtap="again">再来一单</view>
+  </view>
+</view>

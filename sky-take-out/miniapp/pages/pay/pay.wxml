@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="pay-card">
+    <view class="pay-title">应付金额</view>
+    <view class="pay-amount"><text class="rmb">￥</text>{{amount}}</view>
+  </view>
+
+  <view class="pay-methods">
+    <view class="pay-method active">
+      <text class="method-icon">💳</text>
+      <text class="method-name">微信支付</text>
+      <text class="method-check">✓</text>
+    </view>
+  </view>
+
+  <view class="pay-btn" bindtap="pay">确认支付 ￥{{amount}}</view>
+</view>

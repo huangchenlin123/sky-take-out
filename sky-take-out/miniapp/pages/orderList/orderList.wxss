@@ -1,0 +1,86 @@
+.page {
+  min-height: 100vh;
+}
+
+.state-text {
+  text-align: center;
+  color: #999;
+  padding: 120rpx 0;
+  font-size: 28rpx;
+}
+
+.order-card {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-status {
+  font-size: 24rpx;
+  color: #ff6a00;
+}
+
+.order-dish {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  font-size: 28rpx;
+}
+
+.dish-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-num {
+  color: #999;
+  font-size: 26rpx;
+  margin-left: 16rpx;
+}
+
+.order-foot {
+  text-align: right;
+  padding-top: 12rpx;
+}
+
+.order-amount {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.order-ops {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.op-btn {
+  font-size: 26rpx;
+  color: #333;
+  border: 1rpx solid #ddd;
+  border-radius: 30rpx;
+  padding: 10rpx 28rpx;
+  margin-left: 20rpx;
+}
+
+.op-cancel {
+  color: #ff0000;
+  border-color: #ff0000;
+}

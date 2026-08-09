@@ -1,0 +1,66 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+}
+
+.form-card {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.picker-value {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.picker-value.placeholder {
+  color: #999;
+}
+
+.switch-row {
+  justify-content: space-between;
+}
+
+.save-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16rpx 30rpx;
+  background: #fff;
+}
+
+.save-btn {
+  background: #ffd04b;
+  color: #333;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
