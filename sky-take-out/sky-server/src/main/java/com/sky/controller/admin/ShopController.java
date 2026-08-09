@@ -5,6 +5,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,6 +22,8 @@ public class ShopController {
 
     @PutMapping("/{status}")
     @ApiOperation("设置店铺营业状态")
+    @CacheEvict(cacheNames = "setmealCache",allEntries = true)
+
     public Result setStatus(@PathVariable Integer status) {
         log.info("设置店铺营业状态: {}", status == 1 ? "营业中" : "打烊了");
 
@@ -29,7 +32,7 @@ public class ShopController {
         return Result.success(1);  // 默认返回营业中
     }
 
-    @GetMapping("/{status}")
+    @GetMapping
     @ApiOperation("查询店铺营业状态")
     public Result<Integer> getStatus() {
         Integer status = (Integer) redisTemplate.opsForValue().get(KEY);
