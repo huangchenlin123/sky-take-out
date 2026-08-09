@@ -23,6 +23,7 @@
   </view>
 
   <view class="bottom-bar safe-bottom">
+    <view class="clear-btn" bindtap="clearCart">清空</view>
     <view class="total"><text class="rmb">￥</text>{{total}}</view>
     <view class="submit-btn {{cartList.length > 0 ? '' : 'disabled'}}" bindtap="goOrder">去结算</view>
   </view>
