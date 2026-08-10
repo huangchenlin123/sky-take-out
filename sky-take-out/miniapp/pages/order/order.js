@@ -56,8 +56,8 @@ Page({
     const order = {
       addressBookId: this.data.address.id,
       payMethod: 1,
-      amount: Number(this.data.total),
-      remark: ''
+      remark: '',
+      tablewareStatus: 1
     };
 
     api.submitOrder(order)

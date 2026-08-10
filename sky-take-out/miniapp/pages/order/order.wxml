@@ -32,7 +32,7 @@
   <view class="remark-card">
     <view class="remark-row">
       <text class="label">配送费</text>
-      <text class="value">￥{{deliveryFee}}</text>
+      <text class="value">免配送费</text>
     </view>
     <view class="remark-row">
       <text class="label">餐具份数</text>
