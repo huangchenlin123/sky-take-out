@@ -10,6 +10,7 @@ Page({
       cityName: '',
       districtName: '',
       detail: '',
+      label: '',
       isDefault: 0
     }
   },
@@ -25,10 +26,8 @@ Page({
   },
 
   loadAddress(id) {
-    // 通过列表接口找到该地址
-    api.getAddressList().then((res) => {
-      const list = res.data || [];
-      const item = list.find((a) => a.id === Number(id));
+    api.getAddressById(id).then((res) => {
+      const item = res.data;
       if (item) {
         this.setData({
           form: {
@@ -38,6 +37,7 @@ Page({
             cityName: item.cityName || '',
             districtName: item.districtName || '',
             detail: item.detail || '',
+            label: item.label || '',
             isDefault: item.isDefault || 0
           }
         });

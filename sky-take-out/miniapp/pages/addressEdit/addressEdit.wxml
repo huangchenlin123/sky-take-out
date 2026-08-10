@@ -20,7 +20,11 @@
       <text class="label">详细地址</text>
       <input class="input" placeholder="街道、楼牌号等" value="{{form.detail}}" data-field="detail" bindinput="onInput" />
     </view>
-    <view class="form-row switch-row">
+    <view class="form-row">
+      <text class="label">标签</text>
+      <input class="input" placeholder="如：家、公司、学校" value="{{form.label}}" data-field="label" bindinput="onInput" />
+    </view>
+    <view class="form-row switch-row" wx:if="{{id}}">
       <text class="label">设为默认</text>
       <switch checked="{{form.isDefault === 1}}" color="#ffd04b" bindchange="onDefaultChange" />
     </view>
