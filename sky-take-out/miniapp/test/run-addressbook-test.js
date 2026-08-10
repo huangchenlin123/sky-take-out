@@ -17,7 +17,7 @@ const requestLog = []; // 记录所有 wx.request 调用
 global.wx = {
   request(opts) {
     const u = new URL(opts.url);
-    let path = u.pathname;
+    let path = u.pathname + (u.search || '');
     let body = null;
     if (opts.data && Object.keys(opts.data).length) {
       if (opts.method === 'GET' || opts.method === 'DELETE') {
