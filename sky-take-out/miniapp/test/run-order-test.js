@@ -101,6 +101,7 @@ async function main() {
   assert('B4 请求体不含 amount（防篡改）', bodyObj && !('amount' in bodyObj));
 
   // 清理测试数据
+  // 后端无删除订单接口，下单测试产生的 orders/order_detail 行需手动清理: DELETE FROM orders; DELETE FROM order_detail;
   const l = await api.getAddressList();
   for (const a of (l.data || [])) { try { await api.deleteAddress(a.id); } catch (e) {} }
 
