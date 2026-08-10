@@ -22,11 +22,13 @@ module.exports = {
   subShoppingCart: (data) => request({ url: '/user/shoppingCart/sub', method: 'POST', data }),
   clearShoppingCart: () => request({ url: '/user/shoppingCart/clean', method: 'DELETE' }),
 
-  // ---------- 地址簿（需后端实现） ----------
+  // ---------- 地址簿 ----------
   getAddressList: () => request({ url: '/user/addressBook/list' }),
   addAddress: (data) => request({ url: '/user/addressBook', method: 'POST', data }),
   editAddress: (data) => request({ url: '/user/addressBook', method: 'PUT', data }),
-  deleteAddress: (id) => request({ url: `/user/addressBook/${id}`, method: 'DELETE' }),
+  getAddressById: (id) => request({ url: '/user/addressBook/' + id }),
+  // 后端 @DeleteMapping 从 query 取 id，而 wx.request 对 DELETE 的 data 作为请求体，故显式拼接 URL
+  deleteAddress: (id) => request({ url: '/user/addressBook?id=' + id, method: 'DELETE' }),
   getDefaultAddress: () => request({ url: '/user/addressBook/default' }),
   setDefaultAddress: (data) => request({ url: '/user/addressBook/default', method: 'PUT', data }),
 
