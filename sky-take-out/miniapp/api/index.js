@@ -26,9 +26,9 @@ module.exports = {
   getAddressList: () => request({ url: '/user/addressBook/list' }),
   addAddress: (data) => request({ url: '/user/addressBook', method: 'POST', data }),
   editAddress: (data) => request({ url: '/user/addressBook', method: 'PUT', data }),
-  getAddressById: (id) => request({ url: '/user/addressBook/' + id }),
+  getAddressById: (id) => request({ url: `/user/addressBook/${id}` }),
   // 后端 @DeleteMapping 从 query 取 id，而 wx.request 对 DELETE 的 data 作为请求体，故显式拼接 URL
-  deleteAddress: (id) => request({ url: '/user/addressBook?id=' + id, method: 'DELETE' }),
+  deleteAddress: (id) => request({ url: `/user/addressBook?id=${id}`, method: 'DELETE' }),
   getDefaultAddress: () => request({ url: '/user/addressBook/default' }),
   setDefaultAddress: (data) => request({ url: '/user/addressBook/default', method: 'PUT', data }),
 

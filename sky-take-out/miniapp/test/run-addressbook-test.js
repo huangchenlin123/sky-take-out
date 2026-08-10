@@ -20,9 +20,14 @@ global.wx = {
     let path = u.pathname + (u.search || '');
     let body = null;
     if (opts.data && Object.keys(opts.data).length) {
-      if (opts.method === 'GET' || opts.method === 'DELETE') {
+      if (opts.method === 'GET') {
         const qs = Object.entries(opts.data).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
         path = u.pathname + '?' + qs;
+      } else if (opts.method === 'DELETE') {
+        const qs = Object.entries(opts.data).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+        let query = (u.search || '').replace(/^\?/, '');
+        query = query ? query + '&' + qs : qs;
+        path = u.pathname + (query ? '?' + query : '');
       } else {
         body = JSON.stringify(opts.data);
       }
@@ -78,6 +83,7 @@ async function main() {
   console.log('== A. API 层联调（api/index.js） ==');
 
   let recB = null;
+  let cleanupId = null;
   try {
     const list1 = await api.getAddressList();
     assert('A1 list 初始为空', (list1.data || []).length === 0);
@@ -92,6 +98,7 @@ async function main() {
     assert('A4 list 返回 1 条', recs.length === 1);
     assert('A5 label 已落库', recs[0] && recs[0].label === '公司');
     const id = recs[0].id;
+    cleanupId = id;
 
     const byId = await api.getAddressById(id);
     assert('A6 getById 返回该地址', byId.data && byId.data.id === id);
@@ -134,6 +141,7 @@ async function main() {
 
     const listB = await api.getAddressList();
     recB = (listB.data || [])[0];
+    cleanupId = recB.id;
     assert('B4 新增(李四)已落库', recB && recB.consignee === '李四');
 
     // 编辑模式加载（用刚新增的地址 id）
@@ -148,7 +156,7 @@ async function main() {
     assert('B6 编辑 form.label 已填充', editPage2.data.form.label === '公司');
   } finally {
     // 清理：删除测试地址（即使中间断言抛错也执行）
-    if (recB && recB.id) await api.deleteAddress(recB.id);
+    if (cleanupId) await api.deleteAddress(cleanupId);
   }
 
   console.log(`\n===== 结果: ${PASS} 通过, ${FAIL} 失败 =====`);

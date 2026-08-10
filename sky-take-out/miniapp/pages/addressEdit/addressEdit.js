@@ -42,7 +42,10 @@ Page({
           }
         });
       }
-    }).catch(() => {});
+    }).catch(() => {
+      wx.showToast({ title: '加载地址失败', icon: 'none' });
+      setTimeout(() => wx.navigateBack(), 1500);
+    });
   },
 
   onInput(e) {
