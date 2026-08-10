@@ -59,6 +59,9 @@ public class OrderServiceImpl implements OrderService {
         // 补齐 int 字段默认值，避免 BeanUtils 将 null 解包到 int 触发 NPE
         if (ordersSubmitDTO.getPackAmount() == null) ordersSubmitDTO.setPackAmount(0);
         if (ordersSubmitDTO.getTablewareNumber() == null) ordersSubmitDTO.setTablewareNumber(0);
+        // 配送/餐具状态补齐默认值，避免 INSERT null 到 NOT NULL 列（delivery_status/tableware_status 默认 1）
+        if (ordersSubmitDTO.getDeliveryStatus() == null) ordersSubmitDTO.setDeliveryStatus(1);
+        if (ordersSubmitDTO.getTablewareStatus() == null) ordersSubmitDTO.setTablewareStatus(1);
 
         Orders orders = new Orders();
         BeanUtils.copyProperties(ordersSubmitDTO, orders);
