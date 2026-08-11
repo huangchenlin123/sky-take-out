@@ -63,10 +63,11 @@ Page({
     api.submitOrder(order)
       .then((res) => {
         wx.showToast({ title: '下单成功', icon: 'success' });
-        const orderId = res.data ? res.data.id : null;
+        const data = res.data || {};
+        const orderNumber = data.orderNumber;
         setTimeout(() => {
-          if (orderId) {
-            wx.redirectTo({ url: `/pages/pay/pay?orderId=${orderId}&amount=${this.data.total}` });
+          if (orderNumber) {
+            wx.redirectTo({ url: `/pages/pay/pay?orderNumber=${orderNumber}&amount=${this.data.total}` });
           } else {
             wx.redirectTo({ url: '/pages/paySuccess/paySuccess' });
           }
