@@ -13,6 +13,10 @@ import java.util.List;
 @Mapper
 
 public interface ShoppingCartMapper {
+    @Delete("delete from shopping_cart where id = #{id}")
+     void deleteById(Long id) ;
+
+
     List<ShoppingCart> list(ShoppingCart shoppingCart);
 
     @Update("update shopping_cart set number = #{number} where id = #{id}")
