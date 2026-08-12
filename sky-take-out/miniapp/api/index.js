@@ -38,6 +38,6 @@ module.exports = {
   getOrderDetail: (id) => request({ url: `/user/order/orderDetail/${id}` }),
   cancelOrder: (id) => request({ url: `/user/order/cancel/${id}`, method: 'PUT' }),
   reminderOrder: (id) => request({ url: `/user/order/reminder/${id}` }),
-  repetitionOrder: (id) => request({ url: `/user/order/repetition/${id}`, method: 'POST' }),
+  repetitionOrder: (id) => request({ url: `/user/order/again/${id}`, method: 'PUT' }),
   payOrder: (data) => request({ url: '/user/order/payment', method: 'PUT', data })
 };

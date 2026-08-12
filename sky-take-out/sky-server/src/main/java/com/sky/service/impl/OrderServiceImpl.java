@@ -1,8 +1,11 @@
 package com.sky.service.impl;
 
 import com.alibaba.fastjson.JSONObject;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.AddressBook;
@@ -18,10 +21,12 @@ import com.sky.mapper.OrderMapper;
 import com.sky.mapper.OrderDetailMapper;
 import com.sky.mapper.ShoppingCartMapper;
 import com.sky.mapper.UserMapper;
+import com.sky.result.PageResult;
 import com.sky.service.OrderService;
 import com.sky.utils.WeChatPayUtil;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -165,4 +170,100 @@ public class OrderServiceImpl implements OrderService {
 
         orderMapper.update(orders);
     }
+
+    @Override
+    public PageResult pageQuery4User(int pageNumber, int pageSize, Integer status) {
+        PageHelper.startPage(pageNumber, pageSize);
+        OrdersPageQueryDTO ordersPageQueryDTO = new OrdersPageQueryDTO();
+        ordersPageQueryDTO.setUserId(BaseContext.getCurrentId());
+        ordersPageQueryDTO.setStatus(status);
+        Page<Orders> page = orderMapper.pageQuery(ordersPageQueryDTO);
+        List<OrderVO> list = new ArrayList<>();
+        if (page != null && page.getTotal() > 0){
+            for (Orders orders : page) {
+                Long id = orders.getId();
+                List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(id);
+                OrderVO orderVO = new OrderVO();
+                BeanUtils.copyProperties(orders, orderVO);
+                orderVO.setOrderDetailList(orderDetails);
+                list.add(orderVO);
+            }
+
+        }
+
+
+        return new PageResult(page.getTotal(),list);
+    }
+
+    @Override
+    public OrderVO getOrderVO(Long id) {
+        // 1. 查询订单主表
+        Orders orders = orderMapper.getById(id);
+        // 2. 查询订单明细
+        List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(id);
+        // 3. 复制订单信息到 VO
+        OrderVO orderVO = new OrderVO();
+        BeanUtils.copyProperties(orders, orderVO);
+        // 4. 设置明细列表
+        orderVO.setOrderDetailList(orderDetails);
+        return orderVO;
+    }
+
+    @Override
+    public void cancel(Long id) {
+        // 1. 查询订单，校验存在性
+        Orders ordersDB = orderMapper.getById(id);
+        if (ordersDB == null) {
+            throw new OrderBusinessException("订单不存在");
+        }
+        // 2. 校验订单归属当前用户
+        if (!ordersDB.getUserId().equals(BaseContext.getCurrentId())) {
+            throw new OrderBusinessException("无权操作该订单");
+        }
+        // 3. 仅待付款订单可取消
+        if (ordersDB.getStatus() != Orders.PENDING_PAYMENT) {
+            throw new OrderBusinessException("订单当前状态不可取消");
+        }
+        // 4. 更新订单为已取消
+        Orders orders = Orders.builder()
+                .id(id)
+                .status(Orders.CANCELLED)
+                .cancelReason("用户取消")
+                .cancelTime(LocalDateTime.now())
+                .build();
+        orderMapper.update(orders);
+    }
+
+    @Override
+    public void again(Long id) {
+        // 1. 校验订单存在
+        Orders orders = orderMapper.getById(id);
+        if (orders == null) {
+            throw new OrderBusinessException("订单不存在");
+        }
+        // 2. 校验订单明细非空
+        List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
+        if (orderDetailList == null || orderDetailList.size() == 0) {
+            throw new OrderBusinessException("该订单无可再来一单的商品");
+        }
+        // 3. 将明细加回当前用户购物车
+        Long userId = BaseContext.getCurrentId();
+        for (OrderDetail orderDetail : orderDetailList) {
+            ShoppingCart shoppingCart = ShoppingCart.builder()
+                    .name(orderDetail.getName())
+                    .image(orderDetail.getImage())
+                    .userId(userId)
+                    .dishId(orderDetail.getDishId())
+                    .setmealId(orderDetail.getSetmealId())
+                    .dishFlavor(orderDetail.getDishFlavor())
+                    .number(orderDetail.getNumber())
+                    .amount(orderDetail.getAmount())
+                    .createTime(LocalDateTime.now())
+                    .build();
+            shoppingCartMapper.insert(shoppingCart);
+        }
+    }
+
+
 }
+

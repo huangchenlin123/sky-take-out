@@ -2,10 +2,12 @@ package com.sky.controller.user;
 
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -45,5 +47,36 @@ public class OrderController {
         orderService.paySuccess(ordersPaymentDTO.getOrderNumber());
         return Result.success(orderPaymentVO);
     }
+
+    @GetMapping("/historyOrders")
+    @ApiOperation("用户查看历史订单")
+    public Result<PageResult> page(int page, int pageSize, Integer status){
+
+        PageResult pageResult = orderService.pageQuery4User(page, pageSize, status);
+        return Result.success(pageResult);
+
+    }
+    @GetMapping("/orderDetail/{id}")
+    @ApiOperation("用户查看订单详情")
+    public Result<OrderVO> detail(@PathVariable Long id){
+        OrderVO orderVO = orderService.getOrderVO(id);
+        log.info("订单详情：{}", orderVO);
+        return Result.success(orderVO);
+    }
+    @PutMapping("/cancel/{id}")
+    @ApiOperation("用户取消订单")
+    public Result cancel(@PathVariable Long id){
+        log.info("用户取消订单：{}", id);
+        orderService.cancel(id);
+        return Result.success();
+    }
+    @PutMapping("/again/{id}")
+    @ApiOperation("用户重新生成订单")
+    public Result again(@PathVariable Long id){
+        log.info("用户重新生成订单：{}", id);
+        orderService.again(id);
+        return Result.success();
+    }
+
 
 }
