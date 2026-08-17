@@ -57,6 +57,9 @@ public class Orders implements Serializable {
     //结账时间
     private LocalDateTime checkoutTime;
 
+    //接单时间
+    private LocalDateTime confirmTime;
+
     //支付方式 1微信，2支付宝
     private Integer payMethod;
 
@@ -98,6 +101,9 @@ public class Orders implements Serializable {
 
     //送达时间
     private LocalDateTime deliveryTime;
+
+    //完成时间
+    private LocalDateTime completeTime;
 
     //打包费
     private int packAmount;

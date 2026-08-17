@@ -32,9 +32,16 @@
             <if test="status != null">
                 status = #{status},
             </if>
+            <if test="confirmTime != null">
+                confirm_time=#{confirmTime},
+            </if>
+            <if test="completeTime != null">
+                complete_time=#{completeTime},
+            </if>
             <if test="deliveryTime != null">
                 delivery_time = #{deliveryTime}
             </if>
+
         </set>
         where id = #{id}
     </update>

@@ -6,6 +6,9 @@ import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 @Mapper
 public interface OrderMapper {
     void insert(Orders order);
@@ -26,5 +29,23 @@ public interface OrderMapper {
      */
     void update(Orders orders);
 
+    /**
+     * 订单分页查询:支持订单号/手机号/状态/时间段/userId 动态过滤
+     * @param ordersPageQueryDTO 查询条件
+     * @return 分页订单列表
+     */
     Page<Orders> pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    /**
+     * 根据订单状态统计订单数量
+     * @param status 订单状态
+     * @return 该状态下的订单数量
+     */
+    @Select("select count(id) from orders where status = #{status}")
+    Integer countByStatus(Integer status);
+
+
+
+    @Select("select * from orders where status = #{status} and order_time < #{orderTime}")
+    List<Orders> getByStatusAndOrderTimeLT(Integer status, LocalDateTime orderTime);
 }

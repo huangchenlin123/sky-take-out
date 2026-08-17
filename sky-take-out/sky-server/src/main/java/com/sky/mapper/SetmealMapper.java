@@ -26,7 +26,7 @@ public interface SetmealMapper {
      * @param id
      * @return
      */
-    @Select("select * from setmeal where category_id = #{categoryId}")
+    @Select("select count(*) from setmeal where category_id = #{categoryId}")
     Integer countByCategoryId(Long id);
 
     void insertBatch(@Param("list") List<SetmealDish> setmealDishes);

@@ -54,5 +54,11 @@ sky:
   wechat:
     appid: ${WECHAT_APPID}
     secret: ${WECHAT_SECRET}
+  shop:
+    name: Sky Take Out
+    address: 北京市海淀区上地十街10号
+    max-delivery-distance: 5000
+  baidu:
+    ak: CiuwZ7S0HBBgN0R7h1sF5TyB6K0kAuwX
 
 

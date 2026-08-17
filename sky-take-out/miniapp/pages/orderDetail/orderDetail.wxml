@@ -7,7 +7,7 @@
   <view class="info-card">
     <view class="info-row">
       <text class="info-label">订单号</text>
-      <text class="info-value">{{order.id}}</text>
+      <text class="info-value">{{order.number}}</text>
     </view>
     <view class="info-row">
       <text class="info-label">下单时间</text>
@@ -39,6 +39,6 @@
     <view wx:if="{{order.status === 2}}" class="action-btn" bindtap="reminder">催单</view>
     <view wx:if="{{order.status === 1}}" class="action-btn action-primary" bindtap="pay">去支付</view>
     <view wx:if="{{order.status === 1}}" class="action-btn action-danger" bindtap="cancel">取消订单</view>
-    <view wx:if="{{order.status === 4}}" class="action-btn" bindtap="again">再来一单</view>
+    <view wx:if="{{order.status === 5}}" class="action-btn" bindtap="again">再来一单</view>
   </view>
 </view>
