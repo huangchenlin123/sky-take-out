@@ -10,4 +10,17 @@
         (#{openid},#{name},#{phone},#{sex},#{idNumber},#{avatar},#{createTime})
 
     </insert>
-</mapper>
+    <select id="countByMap" resultType="java.lang.Integer">
+        select count(*) from user
+        <where>
+            <if test="startTime !=null">
+                and create_time &gt;= #{startTime}
+            </if>
+            <if test="endTime !=null">
+                and create_time &lt;= #{endTime}
+            </if>
+
+
+        </where>
+    </select>
+ </mapper>
